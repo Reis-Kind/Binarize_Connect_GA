@@ -111,10 +111,10 @@ def genetic_algorithm(model, x_all, y_all, train_indices, final_indices, device,
     """
     
     """
-    population = 500
-    random = 50
-    origin = 1
-    generations = 500
+    population = 1000
+    random = 100
+    origin = 5
+    generations = 1000
     elite_size = 50
     mutation_rate = 0.0001
     random_seed = 42
@@ -354,7 +354,7 @@ def save_csv(history, after_acc=None, after_loss=None):
     GA前後の公式テストAccuracyとLossをCSVに保存する。
     """
 
-    csv_path = ('./output/ga_cifar_noaug_45000.csv')
+    csv_path = './output/ga_cifar_single_noaug_pop1000_eval20000_gen1000.csv'
 
     with open(csv_path, 'w', newline='', encoding='utf-8') as file:
         writer = csv.writer(file)
@@ -394,7 +394,7 @@ def save_csv(history, after_acc=None, after_loss=None):
 def main():
     program_start = time.perf_counter()
 
-    eval_size = 45000
+    eval_size = 20000
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f"使用デバイス: {device}")
@@ -495,7 +495,7 @@ def main():
     os.makedirs('./output', exist_ok=True)
 
     plt.savefig(
-        './output/ga_cifar_45000.png',
+        './output/ga_cifar_single_noaug_pop1000_eval20000_gen1000.png',
         dpi=300
     )
     plt.close()
