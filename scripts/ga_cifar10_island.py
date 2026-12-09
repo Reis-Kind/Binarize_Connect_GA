@@ -149,11 +149,11 @@ def genetic_algorithm(model, x_all, y_all, train_indices, final_indices, device,
     「全体でnum_islands体」に変わっている点は元の設定との差分として注意。
     """
     num_islands = NUM_ISLANDS
-    island_population = 100
-    island_random = 10
+    island_population = 200
+    island_random = 20
     island_origin = 1
     elite_size = 10           # 島ごとのエリート数(全体では elite_size * num_islands = 50)
-    generations = 500
+    generations = 1000
     random_seed = 42
 
     # 移住(migration)の設定
@@ -495,7 +495,7 @@ def save_csv(history, num_islands=NUM_ISLANDS, after_acc=None, after_loss=None):
 def main():
     program_start = time.perf_counter()
 
-    eval_size = 1000
+    eval_size = 20000
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print(f"使用デバイス: {device}")
