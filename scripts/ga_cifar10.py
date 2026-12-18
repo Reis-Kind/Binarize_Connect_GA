@@ -111,12 +111,11 @@ def genetic_algorithm(model, x_all, y_all, train_indices, final_indices, device,
     """
     
     """
-    population = 500
+    population = 1000
     random = 50
     origin = 1
     generations = 500
     elite_size = 50
-    mutation_rate = 0.0001
     random_seed = 42
 
     torch.manual_seed(random_seed)
